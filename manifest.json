@@ -1,0 +1,17 @@
+{
+  "name": "3.5 Log — Training & Nutrition",
+  "short_name": "3.5 Log",
+  "description": "Daily training, food and body-metric log for The 3.5-Hour Week.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E1E28",
+  "theme_color": "#0E1E28",
+  "categories": ["health", "fitness", "lifestyle"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
