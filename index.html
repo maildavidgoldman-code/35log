@@ -21,12 +21,12 @@
   --food:#A2456A; --food-bg:#F8E8EE;
   --bad:#B23C22;
   --shadow:0 1px 2px rgba(60,50,35,.05), 0 3px 10px rgba(60,50,35,.045);
-  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-b:max(env(safe-area-inset-bottom,0px), 18px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);overscroll-behavior-y:contain;}
 body{font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  font-size:15.5px;line-height:1.5;padding-bottom:calc(78px + var(--safe-b));-webkit-text-size-adjust:100%;}
+  font-size:15.5px;line-height:1.5;padding-bottom:calc(86px + var(--safe-b));-webkit-text-size-adjust:100%;}
 .wrap{max-width:660px;margin:0 auto;padding:0 15px;}
 h1,h2,h3,h4{font-family:"Bricolage Grotesque",Georgia,serif;font-weight:700;letter-spacing:-.021em;margin:0;color:var(--ink);}
 .mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;}
@@ -35,7 +35,9 @@ h1,h2,h3,h4{font-family:"Bricolage Grotesque",Georgia,serif;font-weight:700;lett
 header{padding:18px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:10px;}
 header h1{font-size:25px;} header h1 em{font-style:normal;color:var(--load);}
 .datepick{background:var(--card);border:1px solid var(--rule);color:var(--body);border-radius:9px;
-  padding:8px 10px;font-family:"IBM Plex Mono",monospace;font-size:12px;box-shadow:var(--shadow);}
+  padding:8px 9px;font-family:"IBM Plex Mono",monospace;font-size:12px;box-shadow:var(--shadow);
+  width:auto;max-width:150px;flex:0 0 auto;}
+header h1{flex:1 1 auto;}
 
 .card{background:var(--card);border-radius:15px;padding:17px;margin-bottom:12px;box-shadow:var(--shadow);
   border:1px solid var(--rule2);}
@@ -71,7 +73,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 
 .nlbox{display:flex;gap:8px;}
 .nlbox input{flex:1;min-width:0;background:var(--paper);}
-.mic{background:var(--ink);color:#fff;border-radius:10px;padding:0 15px;font-size:18px;}
+.mic{background:var(--ink);color:#fff;border-radius:10px;padding:0 16px;display:flex;align-items:center;justify-content:center;}
 .mic.on{background:var(--bad);animation:pulse 1s infinite;}
 @keyframes pulse{50%{opacity:.55;}}
 .hint{font-size:12.5px;color:var(--muted);margin:9px 0 0;}
@@ -94,9 +96,10 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,va
 
 nav{position:fixed;bottom:0;left:0;right:0;background:rgba(247,244,237,.97);backdrop-filter:blur(14px);
   border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:var(--safe-b);z-index:50;}
-nav button{background:none;color:var(--muted);padding:10px 2px 11px;display:flex;flex-direction:column;
-  align-items:center;gap:3px;font-size:9px;letter-spacing:.05em;text-transform:uppercase;font-family:"IBM Plex Mono",monospace;}
-nav button .ic{font-size:18px;line-height:1;}
+nav button{background:none;color:var(--muted);padding:9px 2px 6px;display:flex;flex-direction:column;
+  align-items:center;gap:4px;font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;
+  font-family:"IBM Plex Mono",monospace;line-height:1.1;min-height:52px;justify-content:center;}
+nav button .ic{font-size:19px;line-height:1;}
 nav button.on{color:var(--load);}
 .view{display:none;} .view.on{display:block;animation:fade .18s ease-out;}
 @keyframes fade{from{opacity:0;transform:translateY(4px);}}
@@ -160,7 +163,7 @@ nav button.on{color:var(--load);}
 .items .nm{flex:1;} .items .q{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--load);}
 
 /* rest timer */
-#restBar{position:fixed;left:0;right:0;bottom:calc(78px + var(--safe-b));z-index:60;
+#restBar{position:fixed;left:0;right:0;bottom:calc(86px + var(--safe-b));z-index:60;
   background:var(--ink);color:#fff;padding:0;transform:translateY(140%);transition:transform .3s cubic-bezier(.2,.9,.3,1);}
 #restBar.on{transform:translateY(0);}
 .rtWrap{max-width:660px;margin:0 auto;padding:12px 15px 14px;}
@@ -240,7 +243,7 @@ td:first-child{color:var(--ink);font-weight:600;}
 .photos .rm{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.55);color:#fff;border-radius:50%;
   width:21px;height:21px;font-size:13px;line-height:1;}
 
-#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(100px);bottom:calc(90px + var(--safe-b));
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(100px);bottom:calc(98px + var(--safe-b));
   background:var(--ink);color:#fff;padding:11px 18px;border-radius:24px;font-weight:600;font-size:14px;
   transition:transform .28s cubic-bezier(.2,.9,.3,1);z-index:99;max-width:88vw;text-align:center;}
 #toast.show{transform:translateX(-50%) translateY(0);}
@@ -282,10 +285,10 @@ ul.tight{padding-left:18px;margin:0;} ul.tight li{margin-bottom:6px;}
     </div>
     <div class="card load">
       <h3>Quick log</h3>
-      <p class="sub">Type or dictate — tap 🎙 then talk</p>
+      <p class="sub">Type or dictate — tap the mic then talk</p>
       <div class="nlbox">
         <input id="nlIn" type="text" placeholder="3 eggs, 60g feta, weight 78.4, ran 12 min" autocomplete="off" enterkeyhint="done">
-        <button class="mic" id="micBtn">🎙</button>
+        <button class="mic" id="micBtn" aria-label="Dictate"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="11" rx="3" fill="currentColor" stroke="none"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="22"/></svg></button>
       </div>
       <div class="chips" id="parsed"></div>
       <div id="nlActions" style="display:none;margin-top:12px">
@@ -752,7 +755,7 @@ const AISLES = { meat:"Butcher & meat", fish:"Fish counter", dairy:"Dairy & eggs
 /* ============================================================
    3.5 LOG v2 — application
    ============================================================ */
-const APP_VERSION='2.0.0';
+const APP_VERSION='2.0.1';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -867,22 +870,42 @@ function weekDays(anchor){
 const weekKey=a=>iso(weekDays(a)[0]);
 
 /* ---------- adherence ---------- */
+function firstLogDate(){
+  if(!EVENTS.length)return null;
+  return EVENTS.map(e=>e.date).sort()[0];}
 function missedRun(){
-  const days=[]; const start=new Date(); start.setDate(start.getDate()-21);
-  for(let d=new Date(start);d<=new Date();d.setDate(d.getDate()+1)){
+  /* Only count from the first day there is any data at all — before that
+     there is nothing to have missed, and telling someone they've failed
+     on day one is exactly the wrong thing to do. */
+  const first=firstLogDate();
+  if(!first)return {miss:0,tracking:false};
+  const start=new Date(first+'T12:00:00'), end=new Date();
+  const days=[];
+  for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
     const ds=iso(d), sc=plan.schedule.find(s=>s.dow===d.getDay());
     if(sc&&sc.session)days.push({ds,done:dayEvents(ds).some(e=>e.kind==='session')});}
-  let miss=0; for(let i=days.length-1;i>=0;i--){if(days[i].ds===iso(new Date()))continue;
-    if(days[i].done)break; miss++;}
-  return {miss,days};}
+  let miss=0;
+  for(let i=days.length-1;i>=0;i--){
+    if(days[i].ds===iso(new Date()))continue;   /* today isn't missed yet */
+    if(days[i].done)break;
+    miss++;}
+  return {miss:Math.min(miss,days.length),tracking:days.length>=2};}
 
 function renderBanners(){
-  const {miss}=missedRun(), b=[];
-  const t=totals(today), T=plan.targets;
-  if(miss>=2)b.push(`<div class="banner alert"><span class="ic">◆</span><div><b>Two in a row</b>
-    You've missed ${miss} scheduled sessions. The rule is never miss twice — do the short version today, even badly. Tap <b>Short on time?</b> in Train.</div></div>`);
-  else if(miss===1)b.push(`<div class="banner warn"><span class="ic">◆</span><div><b>One missed</b>
-    That's fine — one is noise. Two in a row is how programmes die. Get the next one done.</div></div>`);
+  const {miss,tracking}=missedRun(), b=[];
+  if(!firstLogDate()){
+    b.push(`<div class="banner good"><span class="ic">◆</span><div><b>Nothing logged yet</b>
+      Start with today's weight and whatever you've eaten. Adherence tracking begins once there's something to track.</div></div>`);
+  } else if(tracking && miss>=3){
+    b.push(`<div class="banner alert"><span class="ic">◆</span><div><b>Time to restart</b>
+      ${miss} scheduled sessions since the last one. Don't try to make them up — just do the short version today. Tap <b>Short on time?</b> in Train.</div></div>`);
+  } else if(tracking && miss===2){
+    b.push(`<div class="banner alert"><span class="ic">◆</span><div><b>Two in a row</b>
+      That's the one rule broken. Do the short version today, even badly — it resets the count.</div></div>`);
+  } else if(tracking && miss===1){
+    b.push(`<div class="banner warn"><span class="ic">◆</span><div><b>One missed</b>
+      Fine — one is noise. Two in a row is how programmes die. Get the next one done.</div></div>`);
+  }
   const wk=weekDays().map(iso), sess=EVENTS.filter(e=>wk.includes(e.date)&&e.kind==='session').length;
   if(sess>=4)b.push(`<div class="banner good"><span class="ic">✓</span><div><b>Full week of lifting</b>
     Four sessions in. This is the week that actually moves the needle.</div></div>`);
@@ -901,7 +924,8 @@ function renderToday(){
     ring(t.f/((T.kcal*.6)/9),Math.round(t.f)+'g','Fat','#8A8175');
   const need=Math.max(0,T.protein-t.p);
   $('#protoGo').innerHTML=`<div style="font-size:13.5px;color:var(--body)">
-    ${need>0?`<b class="mono" style="color:var(--rec)">${Math.round(need)}g</b> protein still to go — about ${Math.ceil(need/25)} palm-sized portion${Math.ceil(need/25)>1?'s':''}.`
+    ${need>0?(t.p===0?`Target <b class="mono" style="color:var(--rec)">${T.protein}g</b> protein today — roughly ${Math.ceil(T.protein/71)} meals of two palm-sized portions each.`
+      :`<b class="mono" style="color:var(--rec)">${Math.round(need)}g</b> protein still to go — about ${Math.ceil(need/25)} palm-sized portion${Math.ceil(need/25)>1?'s':''}.`)
       :`<b class="mono" style="color:var(--rec)">Protein target hit.</b> That's the hard part done.`}
     ${t.units?`<div style="margin-top:5px;color:var(--load)" class="mono">${t.units} alcohol unit${t.units>1?'s':''}</div>`:''}</div>`;
   renderFast();
@@ -1077,7 +1101,7 @@ function renderTrain(){
   const sess=evs.filter(e=>e.kind==='session').length, runs=evs.filter(e=>e.kind==='run').length;
   const pDays=wk.filter(d=>totals(d).p>=plan.targets.protein).length;
   const dry=7-wk.filter(d=>totals(d).units>0).length;
-  const {miss}=missedRun();
+  const {miss,tracking}=missedRun();
   const bar=(v,m,c)=>`<div class="pbar"><i style="width:${clamp(v/m*100,0,100)}%;background:${c}"></i></div>`;
   $('#adherence').innerHTML=`
     <div class="row"><div class="nm">Lifting sessions${bar(sess,4,'var(--load)')}</div><div class="amt">${sess}/4</div></div>
