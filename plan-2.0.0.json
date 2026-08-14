@@ -1,0 +1,268 @@
+{
+  "planVersion": "2.0.0",
+  "planName": "The 3.5-Hour Week",
+  "targets": {
+    "protein": 142,
+    "kcal": 1900,
+    "carbCeiling": 80,
+    "goalWeight": 72,
+    "goalWaist": 84,
+    "windowEnd": "20:00",
+    "fastHours": 24
+  },
+  "schedule": [
+    {
+      "dow": 1,
+      "label": "Lower + run",
+      "detail": "12 min run · 30 min lower",
+      "session": "lower"
+    },
+    {
+      "dow": 2,
+      "label": "Upper",
+      "detail": "30 min · last meal 19:00",
+      "session": "upper"
+    },
+    {
+      "dow": 3,
+      "label": "Fast day",
+      "detail": "12 min run · no lifting",
+      "session": null,
+      "fast": true
+    },
+    {
+      "dow": 4,
+      "label": "Full body",
+      "detail": "30 min · post-fast",
+      "session": "full"
+    },
+    {
+      "dow": 5,
+      "label": "Run + mobility",
+      "detail": "12 min run · ATG",
+      "session": null
+    },
+    {
+      "dow": 6,
+      "label": "The big one",
+      "detail": "60 min · heavy",
+      "session": "big"
+    },
+    {
+      "dow": 0,
+      "label": "Family / free",
+      "detail": "walk, swim, nothing",
+      "session": null
+    }
+  ],
+  "sessions": {
+    "lower": {
+      "name": "Lower",
+      "mins": 30,
+      "trains": "lower",
+      "ex": [
+        {
+          "n": "ATG split squat",
+          "s": 3,
+          "r": "8 / leg",
+          "top": 8,
+          "rest": 75,
+          "heavy": false
+        },
+        {
+          "n": "Goblet or back squat",
+          "s": 4,
+          "r": "6",
+          "top": 6,
+          "rest": 105,
+          "heavy": true
+        },
+        {
+          "n": "Romanian deadlift",
+          "s": 3,
+          "r": "8",
+          "top": 8,
+          "rest": 105,
+          "heavy": true
+        },
+        {
+          "n": "Calf raise",
+          "s": 2,
+          "r": "15",
+          "top": 15,
+          "rest": 60,
+          "heavy": false
+        },
+        {
+          "n": "Tibialis raise",
+          "s": 2,
+          "r": "20",
+          "top": 20,
+          "rest": 60,
+          "heavy": false
+        },
+        {
+          "n": "KB swings",
+          "s": 1,
+          "r": "5 min",
+          "top": 0,
+          "rest": 60,
+          "heavy": false
+        }
+      ],
+      "floor": [
+        "Goblet or back squat",
+        "Romanian deadlift",
+        "ATG split squat"
+      ]
+    },
+    "upper": {
+      "name": "Upper",
+      "mins": 30,
+      "trains": "upper",
+      "ex": [
+        {
+          "n": "Chin-up / lat pulldown",
+          "s": 4,
+          "r": "6",
+          "top": 6,
+          "rest": 105,
+          "heavy": true
+        },
+        {
+          "n": "DB bench press",
+          "s": 4,
+          "r": "8",
+          "top": 8,
+          "rest": 105,
+          "heavy": true
+        },
+        {
+          "n": "Single-arm row",
+          "s": 3,
+          "r": "10",
+          "top": 10,
+          "rest": 75,
+          "heavy": false
+        },
+        {
+          "n": "Overhead press",
+          "s": 3,
+          "r": "8",
+          "top": 8,
+          "rest": 90,
+          "heavy": true
+        },
+        {
+          "n": "Face pull + curl",
+          "s": 1,
+          "r": "failure",
+          "top": 0,
+          "rest": 60,
+          "heavy": false
+        }
+      ],
+      "floor": [
+        "Chin-up / lat pulldown",
+        "DB bench press",
+        "Single-arm row"
+      ]
+    },
+    "full": {
+      "name": "Full body",
+      "mins": 30,
+      "trains": "full",
+      "ex": [
+        {
+          "n": "Trap bar deadlift",
+          "s": 4,
+          "r": "5",
+          "top": 5,
+          "rest": 120,
+          "heavy": true
+        },
+        {
+          "n": "Bulgarian split squat",
+          "s": 3,
+          "r": "8 / leg",
+          "top": 8,
+          "rest": 90,
+          "heavy": false
+        },
+        {
+          "n": "Press-up or dip",
+          "s": 3,
+          "r": "AMRAP",
+          "top": 0,
+          "rest": 75,
+          "heavy": false
+        },
+        {
+          "n": "Hollow hold",
+          "s": 3,
+          "r": "30s",
+          "top": 0,
+          "rest": 60,
+          "heavy": false
+        }
+      ],
+      "floor": [
+        "Trap bar deadlift",
+        "Press-up or dip",
+        "Hollow hold"
+      ]
+    },
+    "big": {
+      "name": "The big one",
+      "mins": 60,
+      "trains": "full",
+      "ex": [
+        {
+          "n": "Back squat",
+          "s": 5,
+          "r": "5",
+          "top": 5,
+          "rest": 180,
+          "heavy": true
+        },
+        {
+          "n": "Weighted chin-up",
+          "s": 4,
+          "r": "5",
+          "top": 5,
+          "rest": 150,
+          "heavy": true
+        },
+        {
+          "n": "Barbell press",
+          "s": 4,
+          "r": "6",
+          "top": 6,
+          "rest": 120,
+          "heavy": true
+        },
+        {
+          "n": "Farmer's carry",
+          "s": 4,
+          "r": "40 m",
+          "top": 0,
+          "rest": 90,
+          "heavy": false
+        },
+        {
+          "n": "Conditioning",
+          "s": 1,
+          "r": "12 min",
+          "top": 0,
+          "rest": 60,
+          "heavy": false
+        }
+      ],
+      "floor": [
+        "Back squat",
+        "Weighted chin-up",
+        "Farmer's carry"
+      ]
+    }
+  }
+}
