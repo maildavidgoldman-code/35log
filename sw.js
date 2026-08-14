@@ -1,5 +1,5 @@
 /* 3.5 Log — offline cache. Bump CACHE whenever index.html changes. */
-const CACHE = '35log-v201';
+const CACHE = '35log-v202';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

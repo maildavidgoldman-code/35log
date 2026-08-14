@@ -21,12 +21,13 @@
   --food:#A2456A; --food-bg:#F8E8EE;
   --bad:#B23C22;
   --shadow:0 1px 2px rgba(60,50,35,.05), 0 3px 10px rgba(60,50,35,.045);
-  --safe-b:max(env(safe-area-inset-bottom,0px), 18px);
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --navh:88px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);overscroll-behavior-y:contain;}
 body{font-family:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  font-size:15.5px;line-height:1.5;padding-bottom:calc(86px + var(--safe-b));-webkit-text-size-adjust:100%;}
+  font-size:15.5px;line-height:1.5;padding-bottom:calc(var(--navh) + 20px);-webkit-text-size-adjust:100%;}
 .wrap{max-width:660px;margin:0 auto;padding:0 15px;}
 h1,h2,h3,h4{font-family:"Bricolage Grotesque",Georgia,serif;font-weight:700;letter-spacing:-.021em;margin:0;color:var(--ink);}
 .mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;}
@@ -101,6 +102,7 @@ nav button{background:none;color:var(--muted);padding:9px 2px 6px;display:flex;f
   font-family:"IBM Plex Mono",monospace;line-height:1.1;min-height:52px;justify-content:center;}
 nav button .ic{font-size:19px;line-height:1;}
 nav button.on{color:var(--load);}
+nav{padding-bottom:calc(14px + var(--safe-b));}
 .view{display:none;} .view.on{display:block;animation:fade .18s ease-out;}
 @keyframes fade{from{opacity:0;transform:translateY(4px);}}
 
@@ -163,7 +165,7 @@ nav button.on{color:var(--load);}
 .items .nm{flex:1;} .items .q{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--load);}
 
 /* rest timer */
-#restBar{position:fixed;left:0;right:0;bottom:calc(86px + var(--safe-b));z-index:60;
+#restBar{position:fixed;left:0;right:0;bottom:var(--navh);z-index:45;
   background:var(--ink);color:#fff;padding:0;transform:translateY(140%);transition:transform .3s cubic-bezier(.2,.9,.3,1);}
 #restBar.on{transform:translateY(0);}
 .rtWrap{max-width:660px;margin:0 auto;padding:12px 15px 14px;}
@@ -243,7 +245,7 @@ td:first-child{color:var(--ink);font-weight:600;}
 .photos .rm{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.55);color:#fff;border-radius:50%;
   width:21px;height:21px;font-size:13px;line-height:1;}
 
-#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(100px);bottom:calc(98px + var(--safe-b));
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(100px);bottom:calc(var(--navh) + 16px);
   background:var(--ink);color:#fff;padding:11px 18px;border-radius:24px;font-weight:600;font-size:14px;
   transition:transform .28s cubic-bezier(.2,.9,.3,1);z-index:99;max-width:88vw;text-align:center;}
 #toast.show{transform:translateX(-50%) translateY(0);}
@@ -510,7 +512,7 @@ ul.tight{padding-left:18px;margin:0;} ul.tight li{margin-bottom:6px;}
     <div class="rtTime" id="rtTime">0:00</div>
     <div class="rtInfo"><b id="rtEx">—</b><small id="rtSet">—</small></div>
     <div class="rtBtns">
-      <button id="rtAdd">+30</button><button id="rtSkip">Skip</button>
+      <button id="rtAdd">+30</button><button id="rtSkip">Done</button>
     </div>
   </div>
   <div class="rtProg"><i id="rtProg"></i></div>
@@ -755,10 +757,16 @@ const AISLES = { meat:"Butcher & meat", fish:"Fish counter", dairy:"Dairy & eggs
 /* ============================================================
    3.5 LOG v2 — application
    ============================================================ */
-const APP_VERSION='2.0.1';
+const APP_VERSION='2.0.2';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function syncNavHeight(){
+  const n=document.querySelector('nav'); if(!n)return;
+  const h=Math.round(n.getBoundingClientRect().height);
+  if(h>20)document.documentElement.style.setProperty('--navh',h+'px');}
+window.addEventListener('resize',syncNavHeight);
+window.addEventListener('orientationchange',()=>setTimeout(syncNavHeight,250));
 
 let db, plan=JSON.parse(JSON.stringify(DEFAULT_PLAN)), customFoods=[], customMeals=[],
     mealPlan={}, intentions={}, settings={rHeavy:120,rLight:75,rContent:'auto'},
@@ -1168,6 +1176,7 @@ async function startRest(ex,setNo){
   restTick=setInterval(tickRest,250); tickRest();
   try{if('wakeLock' in navigator)wakeLock=await navigator.wakeLock.request('screen');}catch(e){}}
 function tickRest(){
+  if(!restEnd){stopRest();return;}
   const left=Math.max(0,restEnd-Date.now())/1000;
   const m=Math.floor(left/60),s=Math.floor(left%60);
   $('#rtTime').textContent=`${m}:${String(s).padStart(2,'0')}`;
@@ -1175,12 +1184,21 @@ function tickRest(){
   if(left<=0){
     $('#rtTime').textContent='GO';
     if(navigator.vibrate)navigator.vibrate([180,90,180]);
-    clearInterval(restTick);restTick=null;
-    setTimeout(stopRest,4000);}}
+    if(restTick)clearInterval(restTick);
+    restTick=null;
+    /* auto-dismiss, and don't rely on a timer that a frozen tab may never fire */
+    restEnd=0;
+    setTimeout(()=>{if(!restEnd)stopRest();},3500);}}
 function stopRest(){
-  if(restTick)clearInterval(restTick);restTick=null;
-  $('#restBar').classList.remove('on');stopBreath();
+  if(restTick)clearInterval(restTick);restTick=null;restEnd=0;
+  const b=$('#restBar'); if(b)b.classList.remove('on');
+  stopBreath();
   if(wakeLock){try{wakeLock.release();}catch(e){}wakeLock=null;}}
+/* Coming back from a locked screen: catch up, or clear a bar that expired while away */
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)return;
+  if(!$('#restBar').classList.contains('on'))return;
+  if(!restEnd||Date.now()>restEnd+3500)stopRest(); else tickRest();});
 $('#rtSkip').onclick=stopRest;
 $('#rtAdd').onclick=()=>{restEnd+=30000;restLen+=30;tickRest();};
 
@@ -1581,6 +1599,7 @@ $('#printShop').onclick=()=>{const items=shopItems();
 
 /* ---------- nav / boot ---------- */
 function switchView(v){
+  if(v!=='train')stopRest();
   $$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   $$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));
   window.scrollTo({top:0,behavior:'instant'});}
@@ -1636,7 +1655,10 @@ function renderAll(){renderToday();renderMeals();renderTrain();renderProgress();
   if(!plan.targets.fastHours)plan.targets.fastHours=24;
   EVENTS=await getAll('events'); PHOTOS=await getAll('photos');
   today=iso(new Date()); $('#dateSel').value=today;
+  stopRest();                     /* clear any bar left over from a previous session */
   renderAll();
+  syncNavHeight();
+  setTimeout(syncNavHeight,400);  /* again once webfonts have settled */
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
 
